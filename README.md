@@ -238,7 +238,22 @@ python -m unittest discover -s tests
 
 ## Screenshots
 
-Application screenshots and demonstration recordings will be added here.
+## Application Screenshots
+
+### Main Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Internal Simulator
+![Simulator](screenshots/simulator.png)
+
+### Serial Communication
+![Communication](screenshots/communication.png)
+
+### GET and SET Commands
+![Commands](screenshots/commands.png)
+
+### Historical Data
+![History](screenshots/history.png)
 
 ## Current Limitations
 
