@@ -14,3 +14,19 @@ def ports():
     return sorted(p)
 def connect(port,baud):
     return serial.Serial(port,baud,timeout=0,write_timeout=1)
+
+def describe_port(port):
+    """USB adapter identity, not downstream PCB identity."""
+    for info in list_ports.comports():
+        if info.device.upper()==port.upper():
+            description = info.description or port
+            if info.vid is not None and info.pid is not None:
+                description += f" | USB {info.vid:04X}:{info.pid:04X}"
+            return description
+    return f"{port} | adapter identity unavailable"
+
+def transmit(conn, data):
+    if conn is None or not conn.is_open:
+        raise IOError("UART port is not open")
+    if conn.write(data) != len(data):
+        raise IOError("Incomplete UART write; device execution unknown")

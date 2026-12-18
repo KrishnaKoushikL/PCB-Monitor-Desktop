@@ -1,12 +1,15 @@
 @echo off
 cd /d "%~dp0"
-py -3 -m venv .venv || goto fail
+if not exist ".venv\Scripts\python.exe" (
+    py -3 -m venv .venv || goto fail
+)
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto fail
-".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onefile --windowed --name PCB_Monitor main.py || goto fail
-echo Build complete: dist\PCB_Monitor.exe
+".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onedir --windowed --noupx --name PCB_Monitor --distpath dist_onedir main.py || goto fail
+echo Build complete: dist_onedir\PCB_Monitor\PCB_Monitor.exe
+echo Share the complete folder as a ZIP, including _internal.
 pause
 exit /b 0
 :fail
-echo Build failed. Install Python 3.12 or 3.13 and check the error above.
+echo Build failed. Check the error above.
 pause
 exit /b 1
